@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; padding: 0; background: #000; }
+        .courtyard {
+            width: 400px;
+            height: 300px;
+            position: relative;
+            background: #4b0082;
+            overflow: hidden;
+        }
+        .wall-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30%;
+            height: 100%;
+            background: linear-gradient(45deg, #e6e6fa 0%, #dda0dd 50%, #e6e6fa 100%);
+            background-size: 15px 15px;
+            background-image: 
+                linear-gradient(90deg, transparent 0px, transparent 13px, rgba(255,255,255,0.1) 13px, rgba(255,255,255,0.1) 15px),
+                linear-gradient(0deg, transparent 0px, transparent 13px, rgba(255,255,255,0.1) 13px, rgba(255,255,255,0.1) 15px);
+        }
+        .wall-center {
+            position: absolute;
+            left: 30%;
+            top: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(45deg, #e6e6fa 0%, #dda0dd 50%, #e6e6fa 100%);
+            background-size: 15px 15px;
+            background-image: 
+                linear-gradient(90deg, transparent 0px, transparent 13px, rgba(255,255,255,0.1) 13px, rgba(255,255,255,0.1) 15px),
+                linear-gradient(0deg, transparent 0px, transparent 13px, rgba(255,255,255,0.1) 13px, rgba(255,255,255,0.1) 15px);
+        }
+        .wall-right {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 30%;
+            height: 100%;
+            background: linear-gradient(45deg, #e6e6fa 0%, #dda0dd 50%, #e6e6fa 100%);
+            background-size: 15px 15px;
+            background-image: 
+                linear-gradient(90deg, transparent 0px, transparent 13px, rgba(255,255,255,0.1) 13px, rgba(255,255,255,0.1) 15px),
+                linear-gradient(0deg, transparent 0px, transparent 13px, rgba(255,255,255,0.1) 13px, rgba(255,255,255,0.1) 15px);
+        }
+        .window {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 2px;
+        }
+        .window-lit {
+            background: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        .window-dark {
+            background: #2a2a2a;
+        }
+        .window-center-1 { left: 35%; top: 10%; }
+        .window-center-2 { left: 40%; top: 10%; }
+        .window-center-3 { left: 45%; top: 10%; }
+        .window-center-4 { left: 50%; top: 10%; }
+        .window-center-5 { left: 55%; top: 10%; }
+        .window-center-6 { left: 60%; top: 10%; }
+        .window-center-7 { left: 35%; top: 20%; }
+        .window-center-8 { left: 40%; top: 20%; }
+        .window-center-9 { left: 45%; top: 20%; }
+        .window-center-10 { left: 50%; top: 20%; }
+        .window-center-11 { left: 55%; top: 20%; }
+        .window-center-12 { left: 60%; top: 20%; }
+        .window-left-1 { left: 5%; top: 15%; }
+        .window-left-2 { left: 10%; top: 15%; }
+        .window-left-3 { left: 15%; top: 15%; }
+        .window-left-4 { left: 5%; top: 25%; }
+        .window-left-5 { left: 10%; top: 25%; }
+        .window-left-6 { left: 15%; top: 25%; }
+        .window-right-1 { right: 5%; top: 15%; }
+        .window-right-2 { right: 10%; top: 15%; }
+        .window-right-3 { right: 15%; top: 15%; }
+        .window-right-4 { right: 5%; top: 25%; }
+        .window-right-5 { right: 10%; top: 25%; }
+        .window-right-6 { right: 15%; top: 25%; }
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20%;
+            background: #2a2a2a;
+            background-size: 20px 20px;
+            background-image: 
+                linear-gradient(90deg, transparent 0px, transparent 18px, rgba(255,255,255,0.05) 18px, rgba(255,255,255,0.05) 20px),
+                linear-gradient(0deg, transparent 0px, transparent 18px, rgba(255,255,255,0.05) 18px, rgba(255,255,255,0.05) 20px);
+        }
+        .grass-patch {
+            position: absolute;
+            bottom: 0;
+            width: 60px;
+            height: 20%;
+            background: linear-gradient(to top, #006400 0%, #228b22 100%);
+            border-radius: 5px;
+        }
+        .grass-1 { left: 10%; }
+        .grass-2 { left: 30%; }
+        .grass-3 { right: 30%; }
+        .grass-4 { right: 10%; }
+        .purple-light {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(ellipse at center top, rgba(147, 112, 219, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="courtyard">
+        <div class="purple-light"></div>
+        <div class="wall-left">
+            <div class="window window-left-1 window-lit"></div>
+            <div class="window window-left-2 window-dark"></div>
+            <div class="window window-left-3 window-lit"></div>
+            <div class="window window-left-4 window-dark"></div>
+            <div class="window window-left-5 window-lit"></div>
+            <div class="window window-left-6 window-dark"></div>
+        </div>
+        <div class="wall-center">
+            <div class="window window-center-1 window-lit"></div>
+            <div class="window window-center-2 window-dark"></div>
+            <div class="window window-center-3 window-lit"></div>
+            <div class="window window-center-4 window-dark"></div>
+            <div class="window window-center-5 window-lit"></div>
+            <div class="window window-center-6 window-dark"></div>
+            <div class="window window-center-7 window-lit"></div>
+            <div class="window window-center-8 window-dark"></div>
+            <div class="window window-center-9 window-lit"></div>
+            <div class="window window-center-10 window-dark"></div>
+            <div class="window window-center-11 window-lit"></div>
+            <div class="window window-center-12 window-dark"></div>
+        </div>
+        <div class="wall-right">
+            <div class="window window-right-1 window-lit"></div>
+            <div class="window window-right-2 window-dark"></div>
+            <div class="window window-right-3 window-lit"></div>
+            <div class="window window-right-4 window-dark"></div>
+            <div class="window window-right-5 window-lit"></div>
+            <div class="window window-right-6 window-dark"></div>
+        </div>
+        <div class="ground">
+            <div class="grass-patch grass-1"></div>
+            <div class="grass-patch grass-2"></div>
+            <div class="grass-patch grass-3"></div>
+            <div class="grass-patch grass-4"></div>
+        </div>
+    </div>
+</body>
+</html>
